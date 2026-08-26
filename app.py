@@ -9,7 +9,7 @@ socketio = SocketIO(app, cors_allowed_origins="*")
 def index():
     return "Relay server is running!"
 
-@app.on('message_to_server')
+@socketio.on('message_to_server')
 def handle_message(data):
     emit('message_to_client', data, broadcast=True)
 
